@@ -18,6 +18,21 @@ version: 2024.04.2+764
 
 利用可能なバージョンは [Posit の過去バージョン一覧](https://docs.posit.co/previous-versions/rstudio/) を参照してください。
 
+このリポジトリでは [`pinned-rstudio` ブランチ](../../tree/pinned-rstudio) が上記の `rstudio.yml` を定義した例になっています。ブランチを指定してビルドするには `--ref` を付けます:
+
+```bash
+docker run --rm -it \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  yacchin1205/repo2docker:feature_rstudio-latest \
+  jupyter-repo2docker \
+    --Repo2Docker.platform=linux/amd64 \
+    --user-id 1000 --user-name jovyan \
+    --ref pinned-rstudio \
+    https://github.com/yacchin1205/rstudio-test-repo
+```
+
+main(最新安定版)では About 画面に最新バージョンが、`pinned-rstudio` では「2024.04.2 Build 764」が表示されるはずです。
+
 ## 使い方
 
 ```bash
